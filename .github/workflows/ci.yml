@@ -1,0 +1,68 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+defaults:
+  run:
+    shell: bash -o pipefail {0}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: shop
+          POSTGRES_PASSWORD: shop
+          POSTGRES_DB: shop
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U shop" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://shop:shop@localhost:5432/shop
+      LOG_DIR: logs
+      REPORT_DIR: reports
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Tests with coverage (unit, integration vs mocks, jobs, Playwright smoke)
+        run: |
+          mkdir -p reports logs
+          pytest -q --cov --cov-report=term --cov-report=xml:reports/coverage.xml --cov-fail-under=85 \
+            --junitxml=reports/junit.xml --browser chromium --screenshot only-on-failure --output reports/e2e 2>&1 | tail -n 20
+      - name: Start mock servers
+        run: |
+          nohup uvicorn integrations.mocks:payment_app --port 9001 > logs/mock_payment.out 2>&1 &
+          nohup uvicorn integrations.mocks:shipping_app --port 9002 > logs/mock_shipping.out 2>&1 &
+          nohup uvicorn integrations.mocks:warehouse_app --port 9003 > logs/mock_warehouse.out 2>&1 &
+          for p in 9001 9002 9003; do for i in $(seq 30); do curl -sf localhost:$p/health && break; sleep 1; done; done
+      - name: Run sync and jobs
+        run: |
+          python -m shop.db --reset
+          python -m automation.demo_orders
+          python -m automation.validation
+          python -m automation.retry_queue
+          python -m integrations.sync --from-api
+          python -m automation.invoices
+          python -m automation.reports daily
+          python -m automation.reports low-stock
+          python -m ai.run_drafts
+          python -m ai.evaluate
+          python -m ops.analyze
+          python -m ops.update_readme reports | tail -n 20
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports-and-logs
+          path: |
+            reports/
+            logs/
+            README.md

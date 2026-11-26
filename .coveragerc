@@ -1,0 +1,6 @@
+[run]
+source = shop, integrations, automation, ai, ops
+omit =
+    ops/update_readme.py
+    automation/demo_orders.py
+    ai/run_drafts.py

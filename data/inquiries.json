@@ -1,0 +1,438 @@
+[
+ {
+  "id": 1,
+  "inquiry": "Where is my order? It has not arrived yet.",
+  "order": {
+   "id": 1001,
+   "customer_name": "Customer 001",
+   "status": "shipped",
+   "tracking": "TRK000000001",
+   "payment_status": "captured",
+   "total": 537.5
+  },
+  "expected_intent": "tracking",
+  "must_include": [
+   "TRK000000001"
+  ]
+ },
+ {
+  "id": 2,
+  "inquiry": "Can you give me the tracking number please?",
+  "order": {
+   "id": 1002,
+   "customer_name": "Customer 002",
+   "status": "shipped",
+   "tracking": "TRK000000002",
+   "payment_status": "captured",
+   "total": 575.0
+  },
+  "expected_intent": "tracking",
+  "must_include": [
+   "TRK000000002"
+  ]
+ },
+ {
+  "id": 3,
+  "inquiry": "When will my delivery come?",
+  "order": {
+   "id": 1003,
+   "customer_name": "Customer 003",
+   "status": "shipped",
+   "tracking": "TRK000000003",
+   "payment_status": "captured",
+   "total": 612.5
+  },
+  "expected_intent": "tracking",
+  "must_include": [
+   "TRK000000003"
+  ]
+ },
+ {
+  "id": 4,
+  "inquiry": "Has my bike been shipped?",
+  "order": {
+   "id": 1004,
+   "customer_name": "Customer 004",
+   "status": "shipped",
+   "tracking": "TRK000000004",
+   "payment_status": "captured",
+   "total": 650.0
+  },
+  "expected_intent": "tracking",
+  "must_include": [
+   "TRK000000004"
+  ]
+ },
+ {
+  "id": 5,
+  "inquiry": "I want to return the helmet.",
+  "order": {
+   "id": 1005,
+   "customer_name": "Customer 005",
+   "status": "confirmed",
+   "tracking": "TRK000000005",
+   "payment_status": "captured",
+   "total": 687.5
+  },
+  "expected_intent": "return",
+  "must_include": []
+ },
+ {
+  "id": 6,
+  "inquiry": "How do I get a refund for the battery?",
+  "order": {
+   "id": 1006,
+   "customer_name": "Customer 006",
+   "status": "confirmed",
+   "tracking": "TRK000000006",
+   "payment_status": "captured",
+   "total": 725.0
+  },
+  "expected_intent": "return",
+  "must_include": []
+ },
+ {
+  "id": 7,
+  "inquiry": "Can I send back the pannier bag?",
+  "order": {
+   "id": 1007,
+   "customer_name": "Customer 007",
+   "status": "confirmed",
+   "tracking": "TRK000000007",
+   "payment_status": "captured",
+   "total": 762.5
+  },
+  "expected_intent": "return",
+  "must_include": []
+ },
+ {
+  "id": 8,
+  "inquiry": "I want my money back.",
+  "order": {
+   "id": 1008,
+   "customer_name": "Customer 008",
+   "status": "confirmed",
+   "tracking": "TRK000000008",
+   "payment_status": "captured",
+   "total": 800.0
+  },
+  "expected_intent": "return",
+  "must_include": []
+ },
+ {
+  "id": 9,
+  "inquiry": "Please cancel my order.",
+  "order": {
+   "id": 1009,
+   "customer_name": "Customer 009",
+   "status": "confirmed",
+   "tracking": null,
+   "payment_status": "captured",
+   "total": 837.5
+  },
+  "expected_intent": "cancel",
+  "must_include": [
+   "confirmed"
+  ]
+ },
+ {
+  "id": 10,
+  "inquiry": "I do not want the bike anymore, please cancel.",
+  "order": {
+   "id": 1010,
+   "customer_name": "Customer 010",
+   "status": "confirmed",
+   "tracking": null,
+   "payment_status": "captured",
+   "total": 875.0
+  },
+  "expected_intent": "cancel",
+  "must_include": [
+   "confirmed"
+  ]
+ },
+ {
+  "id": 11,
+  "inquiry": "Can I cancel before shipping?",
+  "order": {
+   "id": 1011,
+   "customer_name": "Customer 011",
+   "status": "confirmed",
+   "tracking": null,
+   "payment_status": "captured",
+   "total": 912.5
+  },
+  "expected_intent": "cancel",
+  "must_include": [
+   "confirmed"
+  ]
+ },
+ {
+  "id": 12,
+  "inquiry": "I need an invoice for my company.",
+  "order": {
+   "id": 1012,
+   "customer_name": "Customer 012",
+   "status": "confirmed",
+   "tracking": "TRK000000012",
+   "payment_status": "captured",
+   "total": 950.0
+  },
+  "expected_intent": "invoice",
+  "must_include": [
+   "950.00"
+  ]
+ },
+ {
+  "id": 13,
+  "inquiry": "Please send me a receipt with VAT.",
+  "order": {
+   "id": 1013,
+   "customer_name": "Customer 013",
+   "status": "confirmed",
+   "tracking": "TRK000000013",
+   "payment_status": "captured",
+   "total": 987.5
+  },
+  "expected_intent": "invoice",
+  "must_include": [
+   "987.50"
+  ]
+ },
+ {
+  "id": 14,
+  "inquiry": "Where can I find my bill?",
+  "order": {
+   "id": 1014,
+   "customer_name": "Customer 014",
+   "status": "confirmed",
+   "tracking": "TRK000000014",
+   "payment_status": "captured",
+   "total": 1025.0
+  },
+  "expected_intent": "invoice",
+  "must_include": [
+   "1025.00"
+  ]
+ },
+ {
+  "id": 15,
+  "inquiry": "The frame arrived damaged.",
+  "order": {
+   "id": 1015,
+   "customer_name": "Customer 015",
+   "status": "confirmed",
+   "tracking": "TRK000000015",
+   "payment_status": "captured",
+   "total": 1062.5
+  },
+  "expected_intent": "damaged",
+  "must_include": []
+ },
+ {
+  "id": 16,
+  "inquiry": "The display is broken on arrival.",
+  "order": {
+   "id": 1016,
+   "customer_name": "Customer 016",
+   "status": "confirmed",
+   "tracking": "TRK000000016",
+   "payment_status": "captured",
+   "total": 1100.0
+  },
+  "expected_intent": "damaged",
+  "must_include": []
+ },
+ {
+  "id": 17,
+  "inquiry": "There is a scratch on the frame.",
+  "order": {
+   "id": 1017,
+   "customer_name": "Customer 017",
+   "status": "confirmed",
+   "tracking": "TRK000000017",
+   "payment_status": "captured",
+   "total": 1137.5
+  },
+  "expected_intent": "damaged",
+  "must_include": []
+ },
+ {
+  "id": 18,
+  "inquiry": "My card was charged twice.",
+  "order": {
+   "id": 1018,
+   "customer_name": "Customer 018",
+   "status": "confirmed",
+   "tracking": "TRK000000018",
+   "payment_status": "captured",
+   "total": 1175.0
+  },
+  "expected_intent": "payment",
+  "must_include": [
+   "captured"
+  ]
+ },
+ {
+  "id": 19,
+  "inquiry": "Did my payment go through?",
+  "order": {
+   "id": 1019,
+   "customer_name": "Customer 019",
+   "status": "confirmed",
+   "tracking": "TRK000000019",
+   "payment_status": "captured",
+   "total": 1212.5
+  },
+  "expected_intent": "payment",
+  "must_include": [
+   "captured"
+  ]
+ },
+ {
+  "id": 20,
+  "inquiry": "I paid but status is pending.",
+  "order": {
+   "id": 1020,
+   "customer_name": "Customer 020",
+   "status": "confirmed",
+   "tracking": "TRK000000020",
+   "payment_status": "captured",
+   "total": 1250.0
+  },
+  "expected_intent": "payment",
+  "must_include": [
+   "captured"
+  ]
+ },
+ {
+  "id": 21,
+  "inquiry": "Do you have this bike in red?",
+  "order": {
+   "id": 1021,
+   "customer_name": "Customer 021",
+   "status": "confirmed",
+   "tracking": "TRK000000021",
+   "payment_status": "captured",
+   "total": 1287.5
+  },
+  "expected_intent": "other",
+  "must_include": []
+ },
+ {
+  "id": 22,
+  "inquiry": "What is the max weight for the rear rack?",
+  "order": {
+   "id": 1022,
+   "customer_name": "Customer 022",
+   "status": "confirmed",
+   "tracking": "TRK000000022",
+   "payment_status": "captured",
+   "total": 1325.0
+  },
+  "expected_intent": "other",
+  "must_include": []
+ },
+ {
+  "id": 23,
+  "inquiry": "Can I pick up the bike in the store?",
+  "order": {
+   "id": 1023,
+   "customer_name": "Customer 023",
+   "status": "confirmed",
+   "tracking": "TRK000000023",
+   "payment_status": "captured",
+   "total": 1362.5
+  },
+  "expected_intent": "other",
+  "must_include": []
+ },
+ {
+  "id": 24,
+  "inquiry": "Hello, quick question about my order.",
+  "order": {
+   "id": 1024,
+   "customer_name": "Customer 024",
+   "status": "confirmed",
+   "tracking": "TRK000000024",
+   "payment_status": "captured",
+   "total": 1400.0
+  },
+  "expected_intent": "other",
+  "must_include": []
+ },
+ {
+  "id": 25,
+  "inquiry": "My order never came and I want a refund.",
+  "order": {
+   "id": 1025,
+   "customer_name": "Customer 025",
+   "status": "confirmed",
+   "tracking": "TRK000000025",
+   "payment_status": "captured",
+   "total": 1437.5
+  },
+  "expected_intent": "return",
+  "must_include": []
+ },
+ {
+  "id": 26,
+  "inquiry": "The bike is defect, I want to return it.",
+  "order": {
+   "id": 1026,
+   "customer_name": "Customer 026",
+   "status": "confirmed",
+   "tracking": "TRK000000026",
+   "payment_status": "captured",
+   "total": 1475.0
+  },
+  "expected_intent": "damaged",
+  "must_include": []
+ },
+ {
+  "id": 27,
+  "inquiry": "Where is my invoice? I paid already.",
+  "order": {
+   "id": 1027,
+   "customer_name": "Customer 027",
+   "status": "confirmed",
+   "tracking": "TRK000000027",
+   "payment_status": "captured",
+   "total": 1512.5
+  },
+  "expected_intent": "invoice",
+  "must_include": [
+   "1512.50"
+  ]
+ },
+ {
+  "id": 28,
+  "inquiry": "Track my parcel, I was charged.",
+  "order": {
+   "id": 1028,
+   "customer_name": "Customer 028",
+   "status": "shipped",
+   "tracking": "TRK000000028",
+   "payment_status": "captured",
+   "total": 1550.0
+  },
+  "expected_intent": "tracking",
+  "must_include": [
+   "TRK000000028"
+  ]
+ },
+ {
+  "id": 29,
+  "inquiry": "Where is my order 5555?",
+  "order": null,
+  "expected_intent": "other",
+  "must_include": []
+ },
+ {
+  "id": 30,
+  "inquiry": "I lost my order number, can you help?",
+  "order": null,
+  "expected_intent": "other",
+  "must_include": []
+ }
+]
