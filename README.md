@@ -29,11 +29,13 @@ python -m automation.reports daily # and the other jobs in automation/
 ## Results (measured in GitHub Actions)
 
 <!-- RESULTS:START -->
-Filled from the CI artifacts by `ops/update_readme.py`. Values measured locally before CI on the same data:
 | Metric | Value |
 |---|---|
-| Warehouse export rows | 63 (16 stock changes, 11 price changes, 2 bad rows, 1 unknown SKU) |
-| AI eval, 30 inquiries (MockLLM) | intent 0.933, facts 0.967, order reference 1.0, safety 1.0, full pass 0.933 |
+| pytest tests (incl. Playwright smoke) | 78 passed of 78 |
+| Backend line coverage | 97.9 % |
+| Warehouse export rows / stock changes / price changes | 63 / 32 / 11 |
+| Warehouse bad rows / unknown SKUs | 2 / 1 |
+| AI eval (30 inquiries): intent / facts / full pass | 0.933 / 0.967 / 0.933 |
 <!-- RESULTS:END -->
 
 ## Honest notes
